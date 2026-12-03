@@ -17,7 +17,7 @@
 
 ## 📥 دانلود برنامه
 
-**آخرین نسخه: 2.0.0**
+**آخرین نسخه: 2.0.1**
 
 [⬇️ دریافت آخرین نسخه اندروید](https://github.com/mostafakavand/hamrahe-yar/releases/latest)
 
@@ -119,7 +119,7 @@ The application features a Persian right-to-left interface, a Solar Hijri calend
 
 ## 📥 Download
 
-**Latest version: 2.0.0**
+**Latest version: 2.0.1**
 
 [⬇️ Download the latest Android release](https://github.com/mostafakavand/hamrahe-yar/releases/latest)
 
