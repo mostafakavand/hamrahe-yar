@@ -9,7 +9,8 @@ const files = [
   "index.html",
   "manifest.json",
   "sw.js",
-  "icons"
+  "icons",
+  "assets"
 ];
 
 fs.rmSync(target, { recursive: true, force: true });

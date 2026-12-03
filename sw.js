@@ -1,12 +1,29 @@
 
-const CACHE_NAME = "hamrah-yar-v1";
+const CACHE_NAME = "hamrah-yar-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./assets/css/vazirmatn.css",
+  "./assets/css/tailwind.css",
+  "./assets/js/chart.umd.min.js",
+  "./assets/fonts/vazirmatn-arabic-300-normal.woff2",
+  "./assets/fonts/vazirmatn-arabic-400-normal.woff2",
+  "./assets/fonts/vazirmatn-arabic-500-normal.woff2",
+  "./assets/fonts/vazirmatn-arabic-600-normal.woff2",
+  "./assets/fonts/vazirmatn-arabic-700-normal.woff2",
+  "./assets/fonts/vazirmatn-arabic-800-normal.woff2",
+  "./assets/fonts/vazirmatn-arabic-900-normal.woff2",
+  "./assets/fonts/vazirmatn-latin-300-normal.woff2",
+  "./assets/fonts/vazirmatn-latin-400-normal.woff2",
+  "./assets/fonts/vazirmatn-latin-500-normal.woff2",
+  "./assets/fonts/vazirmatn-latin-600-normal.woff2",
+  "./assets/fonts/vazirmatn-latin-700-normal.woff2",
+  "./assets/fonts/vazirmatn-latin-800-normal.woff2",
+  "./assets/fonts/vazirmatn-latin-900-normal.woff2"
 ];
 
 self.addEventListener("install", (event) => {

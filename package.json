@@ -1,24 +1,27 @@
-﻿
 {
   "name": "hamrahe-yar",
   "version": "2.0.0",
   "private": true,
   "description": "Daily Mahdavi evaluation checklist",
   "scripts": {
+    "build:assets": "node scripts/prepare-assets.js",
+    "build:css": "tailwindcss -i ./styles/input.css -o ./assets/css/tailwind.css --minify",
     "copy-web": "node scripts/copy-web.js",
-    "build:android": "npm run copy-web && npx esbuild scripts/native-bridge.js --bundle --platform=browser --format=iife --outfile=www/native-bridge.js && npx cap sync android && node scripts/prepare-android.js"
+    "build:web": "npm run build:assets && npm run build:css && npm run copy-web",
+    "build:android": "npm run build:web && npx esbuild scripts/native-bridge.js --bundle --platform=browser --format=iife --outfile=www/native-bridge.js && npx cap sync android && node scripts/prepare-android.js"
   },
   "dependencies": {
+    "@capacitor-community/media": "^8.0.1",
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "@capacitor/filesystem": "^7.1.9",
-    "@capacitor/share": "^7.0.2",
-    "@capacitor-community/media": "^8.0.1"
-    
+    "@capacitor/share": "^7.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
-    "esbuild": "^0.25.0"
+    "@fontsource/vazirmatn": "^5.3.0",
+    "chart.js": "^4.4.1",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "3.4.17"
   }
 }
-

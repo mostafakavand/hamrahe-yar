@@ -13,47 +13,14 @@
     <meta name="description" content="چک‌لیست ارزیابی روزانه مهدوی، نمودار روند معنوی و اجتماعی، و ثبت عملکرد روزانه">
     <title>همراهِ یار | چک‌لیست ارزیابی روزانه مهدوی</title>
 
-    <!-- فونت استاندارد فارسی وزیرمتن (Vazirmatn) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- فونت استاندارد فارسی وزیرمتن (Vazirmatn - نسخه آفلاین) -->
+    <link rel="stylesheet" href="./assets/css/vazirmatn.css">
 
-    <!-- کتابخانه Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
-                    },
-                    colors: {
-                        emerald: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            200: '#a7f3d0',
-                            300: '#6ee7b7',
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
-                        },
-                        gold: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- استایل‌های کامپایل‌شده Tailwind CSS (نسخه آفلاین) -->
+    <link rel="stylesheet" href="./assets/css/tailwind.css">
 
-    <!-- کتابخانه Chart.js برای رسم نمودارهای متنوع -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- کتابخانه Chart.js برای رسم نمودارهای متنوع (نسخه آفلاین) -->
+    <script src="./assets/js/chart.umd.min.js"></script>
 
     <style>
         * {
@@ -119,7 +86,7 @@
                 overflow-x: hidden;
                 padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
             }
-            header { padding-inline: 12px !important; }
+            header { padding-left: 12px !important; padding-right: 12px !important; padding-inline: 12px !important; }
             header > div { gap: 8px; min-width: 0; }
             header > div > div:first-child { min-width: 0; }
             header h1 { font-size: 0.95rem; }
@@ -128,6 +95,8 @@
             main {
                 width: 100%;
                 max-width: 100%;
+                padding-left: 12px !important;
+                padding-right: 12px !important;
                 padding-inline: 12px !important;
                 padding-top: 12px !important;
                 gap: 14px !important;
@@ -153,6 +122,7 @@
                 row-gap: 8px;
             }
             #checklistCategoriesContainer > div > div:first-child > span:last-child {
+                margin-right: auto;
                 margin-inline-start: auto;
             }
             #checklistCategoriesContainer .group.cursor-pointer {
@@ -174,6 +144,7 @@
                 overflow-wrap: anywhere;
             }
             #manageItemsContainer .flex.items-center.gap-1\.5 {
+                margin-right: auto;
                 margin-inline-start: auto;
             }
 
@@ -181,6 +152,8 @@
             #tab-analytics .chart-type-btn,
             #tab-analytics .range-btn {
                 min-width: 0;
+                padding-left: 5px;
+                padding-right: 5px;
                 padding-inline: 5px;
                 white-space: normal;
                 line-height: 1.45;
@@ -190,14 +163,14 @@
             #tab-analytics .relative.w-full { min-width: 0; }
 
             /* فرم ساخت دسته در موبایل به دو ردیف مرتب تبدیل می‌شود */
-            #tab-manage .flex.gap-2:has(#newCategoryTitleInput) { flex-wrap: wrap; }
+            #tab-manage .new-category-form-row { flex-wrap: wrap; }
             #newCategoryTitleInput { flex: 1 1 100%; width: 100%; }
             #newCategoryTitleInput + button { width: 100%; }
             #tab-manage .flex.items-center.justify-between { gap: 10px; }
 
             /* نوار پایین: چهار گزینه هم‌عرض و قابل لمس */
             nav.fixed.bottom-0 { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
-            nav.fixed.bottom-0 > div { width: 100%; padding-inline: 2px; gap: 4px; }
+            nav.fixed.bottom-0 > div { width: 100%; padding-left: 2px; padding-right: 2px; padding-inline: 2px; gap: 4px; }
             nav.fixed.bottom-0 .nav-btn {
                 min-width: 0;
                 min-height: 48px;
@@ -221,7 +194,7 @@
         }
 
         @media (max-width: 360px) {
-            main { padding-inline: 10px !important; }
+            main { padding-left: 10px !important; padding-right: 10px !important; padding-inline: 10px !important; }
             #tab-analytics .grid.grid-cols-3 { gap: 5px; }
             #tab-analytics .grid.grid-cols-3 > div { padding-inline: 4px; }
             nav.fixed.bottom-0 .nav-btn span { font-size: 9px; }
@@ -738,7 +711,7 @@
                 <!-- فرم افزودن دسته‌بندی/چک‌لیست جدید -->
                 <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
                     <h3 class="text-xs font-bold text-teal-700 dark:text-teal-400">📁 ساخت بخش / چک‌لیست جدید</h3>
-                    <div class="flex gap-2">
+                    <div class="new-category-form-row flex gap-2">
                         <input type="text" id="newCategoryTitleInput" placeholder="مثلاً: بخش سوم: برنامه‌های علمی و مهارتی" class="flex-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
                         <button onclick="addNewCategory()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition">
                             ایجاد بخش
@@ -2925,6 +2898,7 @@
 
         /* ثبت فایل Service Worker مستقل؛ سازگار با مسیر زیرشاخه GitHub Pages */
         function setupPWA() {
+            if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) return;
             if (!('serviceWorker' in navigator)) return;
             if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
             navigator.serviceWorker.register('./sw.js', { scope: './' })
